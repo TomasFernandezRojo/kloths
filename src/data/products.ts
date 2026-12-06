@@ -72,6 +72,7 @@ export const products: Product[] = [
     name: "Gorro Negro",
     subtitle: "Sombrero australiano de gabardina",
     price: 25000,
+    soldOut: true,
     category: "Accesorios",
     drop: "DROP 2",
     description:
@@ -85,6 +86,7 @@ export const products: Product[] = [
     name: "Gorro Verde",
     subtitle: "Sombrero australiano verde oliva",
     price: 25000,
+    soldOut: true,
     category: "Accesorios",
     drop: "DROP 2",
     description:
