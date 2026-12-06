@@ -85,6 +85,12 @@ export async function POST(req: NextRequest) {
       if (!product) {
         return NextResponse.json({ error: `Producto no encontrado: ${slug}` }, { status: 400 });
       }
+      if (product.soldOut) {
+        return NextResponse.json(
+          { error: `${product.name} está sin stock. Sacalo del carrito para continuar.` },
+          { status: 400 }
+        );
+      }
 
       const unitPrice = product.price; // always server price
       subtotal += unitPrice * quantity;

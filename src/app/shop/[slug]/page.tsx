@@ -45,8 +45,10 @@ export default function ProductPage({
     .filter((p) => p.id !== product.id && p.category === product.category)
     .slice(0, 4);
 
+  const soldOut = product.soldOut === true;
+
   const handleAdd = () => {
-    if (!selectedSize) return;
+    if (soldOut || !selectedSize) return;
     addItem(product, quantity, selectedSize);
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
@@ -63,7 +65,7 @@ export default function ProductPage({
       "@type": "Offer",
       price: product.price,
       priceCurrency: "ARS",
-      availability: "https://schema.org/InStock",
+      availability: soldOut ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
       url: `https://kloths.com.ar/shop/${product.slug}`,
     },
   };
@@ -155,12 +157,22 @@ export default function ProductPage({
             {product.subtitle}
           </p>
 
-          <p
-            className="text-2xl font-semibold text-[#111111] mb-6"
-            style={{ fontFamily: "var(--font-outfit-face)" }}
-          >
-            {formatPrice(product.price)}
-          </p>
+          <div className="flex items-center gap-4 mb-6">
+            <p
+              className={`text-2xl font-semibold ${soldOut ? "text-[#7A7568] line-through" : "text-[#111111]"}`}
+              style={{ fontFamily: "var(--font-outfit-face)" }}
+            >
+              {formatPrice(product.price)}
+            </p>
+            {soldOut && (
+              <span
+                className="text-xs tracking-[0.15em] uppercase bg-[#111111] text-[#FAFAF7] px-3 py-1.5"
+                style={{ fontFamily: "var(--font-outfit-face)" }}
+              >
+                Sin stock
+              </span>
+            )}
+          </div>
 
           <div className="w-full h-px bg-[#DDD8CE] mb-6" />
 
@@ -180,7 +192,7 @@ export default function ProductPage({
               >
                 Talle
               </span>
-              {!selectedSize && product.sizes.length > 1 && (
+              {!soldOut && !selectedSize && product.sizes.length > 1 && (
                 <span
                   className="text-xs text-[#C8A96E]"
                   style={{ fontFamily: "var(--font-outfit-face)" }}
@@ -299,17 +311,17 @@ export default function ProductPage({
           {/* Add to cart */}
           <button
             onClick={handleAdd}
-            disabled={!selectedSize}
+            disabled={soldOut || !selectedSize}
             className={`w-full py-4 text-sm tracking-[0.05em] uppercase font-light transition-all duration-300 ${
               added
                 ? "bg-[#7A7568] text-[#FAFAF7]"
-                : selectedSize
+                : selectedSize && !soldOut
                 ? "bg-[#111111] text-[#FAFAF7] hover:bg-[#333333]"
                 : "bg-[#DDD8CE] text-[#7A7568] cursor-not-allowed"
             }`}
             style={{ fontFamily: "var(--font-outfit-face)" }}
           >
-            {added ? "¡Agregado!" : "Agregar al carrito"}
+            {soldOut ? "Sin stock" : added ? "¡Agregado!" : "Agregar al carrito"}
           </button>
 
           <Link

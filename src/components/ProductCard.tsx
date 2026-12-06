@@ -61,9 +61,19 @@ export default function ProductCard({ product, priority = false, index = 0 }: Pr
           alt={product.name}
           fill
           sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          className={`object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] ${
+            product.soldOut ? "opacity-60 grayscale" : ""
+          }`}
           priority={priority}
         />
+        {product.soldOut && (
+          <span
+            className="absolute top-3 left-3 text-[11px] tracking-[0.15em] uppercase bg-[#111111] text-[#FAFAF7] px-3 py-1.5"
+            style={{ fontFamily: "var(--font-outfit-face)", borderRadius: "1px" }}
+          >
+            Sin stock
+          </span>
+        )}
         {/* Hover overlay button */}
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-center pb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
           <span

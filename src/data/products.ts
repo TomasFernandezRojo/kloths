@@ -12,6 +12,8 @@ export type Product = {
   description: string;
   sizes: string[];
   images: string[];
+  /** true = se muestra "Sin stock" y no se puede comprar (también lo rechaza /api/checkout). */
+  soldOut?: boolean;
 };
 
 export const products: Product[] = [
@@ -21,6 +23,7 @@ export const products: Product[] = [
     name: "Chomba Rayada",
     subtitle: "Chomba oversize de algodón peinado",
     price: 45000,
+    soldOut: true,
     category: "Remeras",
     drop: "DROP 2",
     description:
